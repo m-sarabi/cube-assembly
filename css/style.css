@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden; /* Prevent scrollbars from appearing */
+    font-family: 'Poppins', sans-serif;
+}
+
+#scene-container {
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+    cursor: grab;
+}
+
+#instructions {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 10px 20px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    pointer-events: none; /* So it doesn't interfere with mouse events on the canvas */
+}
+
+#instructions p {
+    margin: 5px 0;
+    font-size: 14px;
+    color: #333;
+}
+
+/* --- ADDED: Styles for Zoom Controls --- */
+#zoom-controls {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#zoom-controls button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#zoom-controls button:hover {
+    background-color: rgba(255, 255, 255, 1);
+}
+
+#zoom-controls button:active {
+    transform: scale(0.95);
+}
+
+#zoom-controls button img {
+    width: 24px;
+    height: 24px;
+    stroke: #333;
+}
